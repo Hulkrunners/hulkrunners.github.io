@@ -7,13 +7,17 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Hulkrunners</title>
+<meta name="theme-color" content="#13233F">
+<meta property="og:title" content="Hulkrunners">
+<meta property="og:description" content="A co-op space looter-shooter for one to six pilots.">
+<meta property="og:image" content="https://hulkrunners.sixtythreenorth.com/icon-512.png">
 <meta name="description" content="A co-op space looter-shooter for one to six pilots.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 :root{--navy:#13233F;--teal:#2FB7A0;--gold:#F2C14E;--snow:#F4F1EA}
-*{box-sizing:border-box}
+*{box-sizing:border-box}html{scroll-behavior:smooth}.card{scroll-margin-top:24px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html{background:var(--navy)}
 body{margin:0;background:var(--navy);color:var(--snow);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
 body::before{content:"";position:fixed;z-index:0;left:-160px;top:-100px;width:640px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,183,160,.35),rgba(47,183,160,0));pointer-events:none}
@@ -42,6 +46,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#
   <div>
     <h1>Hulkrunners</h1>
     <p class="tag">A co-op space looter-shooter for one to six pilots.</p>
+    <p style="margin-top:16px"><a class="btn main" style="display:inline-flex" href="#download">Download the Alpha</a></p>
   </div>
   <video id="showcase" controls preload="metadata" playsinline>
     <source src="hulkrunners-trailer.mp4" type="video/mp4">
@@ -62,7 +67,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#
       <li>Fly together, fight together, and bring each other home.</li>
     </ul>
   </section>
-  <section class="card">
+  <section class="card" id="download">
     <div>
       <h2 style="margin:0">Download Hulkrunners Alpha</h2>
       <p class="small" style="margin-top:4px">Playtest 0.3.0 &middot; Build e17362d</p>
