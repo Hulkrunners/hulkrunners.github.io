@@ -25,7 +25,7 @@ main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:36px 24p
 .head{grid-area:head;display:flex;flex-direction:column;gap:28px}
 .body{grid-area:body;display:flex;flex-direction:column;gap:28px;max-width:720px}
 .side{grid-area:side;position:sticky;top:24px}
-@media(max-width:380px){.dl .btn{white-space:normal;text-align:center;font-size:14px;padding:6px 10px}.card{padding:18px}}
+@media(max-width:380px){.dl .btn{white-space:normal !important;text-align:center;font-size:14px !important;padding:6px 10px !important}.card{padding:18px}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "side" "body";max-width:640px}.side{position:static}}
 .brand{display:flex;align-items:center;gap:12px;font:500 14px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .brand img{width:32px;height:32px}
