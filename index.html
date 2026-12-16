@@ -21,7 +21,11 @@
 html{background:var(--navy)}
 body{margin:0;background:var(--navy);color:var(--snow);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
 body::before{content:"";position:fixed;z-index:0;left:-160px;top:-100px;width:640px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,183,160,.35),rgba(47,183,160,0));pointer-events:none}
-main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:36px 24px 64px;display:flex;flex-direction:column;gap:28px}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:36px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"head head" "body side";column-gap:48px;row-gap:28px;align-items:start}
+.head{grid-area:head;display:flex;flex-direction:column;gap:28px}
+.body{grid-area:body;display:flex;flex-direction:column;gap:28px;max-width:720px}
+.side{grid-area:side;position:sticky;top:24px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "side" "body";max-width:640px}.side{position:static}}
 .brand{display:flex;align-items:center;gap:12px;font:500 14px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .brand img{width:32px;height:32px}
 h1{margin:0;font:700 clamp(36px,12vw,64px)/1 'Space Grotesk',sans-serif;letter-spacing:-.02em}
@@ -29,7 +33,7 @@ h1{margin:0;font:700 clamp(36px,12vw,64px)/1 'Space Grotesk',sans-serif;letter-s
 video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;border:1px solid rgba(47,183,160,.5)}
 .card{background:rgba(244,241,234,.06);border:1px solid rgba(244,241,234,.14);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .eyebrow{font:500 13px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.dl{display:flex;flex-direction:column;gap:6px;flex:1 1 220px}.dl .btn{justify-content:center}.btns{display:flex;gap:12px;flex-wrap:wrap}
+.dl{display:flex;flex-direction:column;gap:6px;flex:1 1 100%}.dl .btn{justify-content:center}.btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{min-height:48px;padding:0 22px;display:flex;align-items:center;border-radius:10px;font-weight:600;text-decoration:none;color:var(--snow);border:2px solid var(--teal)}
 .btn.main{background:var(--teal);color:var(--navy)}
 .btn:hover,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -42,12 +46,14 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#
 </head>
 <body>
 <main>
+  <header class="head">
   <div class="brand"><img src="/icon-192.png" alt="">Sixty Three North Studios</div>
   <div>
     <h1>Hulkrunners</h1>
     <p class="tag">A co-op space looter-shooter for one to six pilots.</p>
-    <p style="margin-top:14px"><a class="btn" style="display:inline-flex;min-height:40px;padding:0 16px;font-size:14px;border-width:1.5px" href="#download">Download the Alpha &darr;</a></p>
   </div>
+  </header>
+  <div class="body">
   <video id="showcase" controls preload="metadata" playsinline>
     <source src="hulkrunners-trailer.mp4" type="video/mp4">
     <source src="hulkrunners-trailer.webm" type="video/webm">
@@ -67,6 +73,8 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#
     </ul>
   </section>
   <p style="font:700 20px/1.4 'Space Grotesk',sans-serif;color:var(--gold)">Fly together. Fight together. Bring each other home.</p>
+  </div>
+  <aside class="side">
   <section class="card" id="download">
     <div>
       <h2 style="margin:0">Download Hulkrunners Alpha</h2>
@@ -77,6 +85,7 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#
       <div class="dl"><a class="btn" href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-macOS.zip">Download for macOS</a><span class="small">ZIP &middot; 887 MB</span></div>
     </div>
   </section>
+  </aside>
 </main>
 </body>
 </html>
