@@ -24,7 +24,7 @@ h1{margin:0;font:700 clamp(44px,12vw,64px)/1 'Space Grotesk',sans-serif;letter-s
 video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;border:1px solid rgba(47,183,160,.5)}
 .card{background:rgba(244,241,234,.06);border:1px solid rgba(244,241,234,.14);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .eyebrow{font:500 13px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
+.dl{display:flex;flex-direction:column;gap:6px;flex:1 1 220px}.dl .btn{justify-content:center}.btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{min-height:48px;padding:0 22px;display:flex;align-items:center;border-radius:10px;font-weight:600;text-decoration:none;color:var(--snow);border:2px solid var(--teal)}
 .btn.main{background:var(--teal);color:var(--navy)}
 .btn:hover,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -49,30 +49,35 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#
   </video>
   <script>document.getElementById("showcase").volume = 0.5;</script>
   <section class="card">
-    <div class="eyebrow">Alpha playtest 0.3.0 (e17362d)</div>
-    <div class="btns">
-      <a class="btn main" href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-Windows.zip">Download for Windows · 821 MB</a>
-      <a class="btn" href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-macOS.zip">macOS · 887 MB</a>
+    <div>
+      <h2 style="margin:0">Download Hulkrunners Alpha</h2>
+      <p class="small" style="margin-top:4px">Playtest 0.3.0 &middot; Build e17362d</p>
     </div>
-    <p class="small">See the included HOW TO RUN notes.</p>
+    <div class="btns">
+      <div class="dl"><a class="btn main" href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-Windows.zip">Download for Windows</a><span class="small">ZIP &middot; 821 MB</span></div>
+      <div class="dl"><a class="btn" href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-macOS.zip">Download for macOS</a><span class="small">ZIP &middot; 887 MB</span></div>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:6px">Before you play</div>
+      <ul style="font-size:14px">
+        <li>Make sure everyone in your crew has build e17362d.</li>
+        <li>Your old save resets with this build.</li>
+      </ul>
+    </div>
+    <p class="small">Unzip the download and follow the included HOW TO RUN notes. Numbers are a first pass, so tell us what feels off.</p>
   </section>
   <p style="font:700 22px/1.3 'Space Grotesk',sans-serif;color:var(--snow)">Breaker's Reach doesn't give anything up for free.</p>
-  <p>Derelict hulks circle a dying sun. Scavengers pick through them while the Meridian Claims Authority guards what it claims to own. Some wrecks are less dead than they look.</p>
+  <p>Ships too big to die quietly drift around a dying sun. Scavengers pick at their bones while the Meridian Claims Authority guards everything it says it owns. Some wrecks are less dead than they look.</p>
   <p>In this top-down pixel-art space looter-shooter, go alone or with up to five crewmates. Fly out from your mothership, crack hulks open, take what you can carry, and fight home. What you bring back strengthens the crew. What you lose stays out there.</p>
   <section>
     <h2>What waits for you</h2>
     <ul>
       <li>Unlock new ships as you grow, from your starting Skiff to hulking Dreadnoughts.</li>
-      <li>A web of stars to chart your path, and choices that shape your pilot.</li>
-      <li>Five Threat Levels, each deeper and stranger than the last.</li>
-      <li>Notorious names hiding among the wrecks, waiting for the wrong crew to come looking.</li>
-      <li>A crew that matters: fly together, fight together, and bring each other home.</li>
+      <li>Chart your path through a web of stars, and make choices that shape your pilot.</li>
+      <li>Push through five Threat Levels, each deeper and stranger than the last.</li>
+      <li>Notorious names hide among the wrecks, waiting for the wrong crew to come looking.</li>
+      <li>Fly together, fight together, and bring each other home.</li>
     </ul>
-  </section>
-  <section>
-    <h3>This build</h3>
-    <p>The first Alpha. The Reach runs deeper, the ships fly further, and whatever's out there has noticed you.</p>
-    <p style="margin-top:10px">Numbers are a first pass, so tell us what feels off. Your old save resets with this build. Everyone in a crew needs the same build, and Steam must be running.</p>
   </section>
 </main>
 </body>
