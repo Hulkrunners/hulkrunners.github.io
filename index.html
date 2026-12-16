@@ -1,46 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Hulkrunners builds</title>
-  <style>
-    body{background:#10151b;color:#e9eef2;font:16px system-ui,sans-serif;max-width:720px;margin:0 auto;padding:48px 24px}
-    h1{color:#f2b84b} a{color:#74c7ff} li{margin:16px 0} .log li{margin:6px 0} h3{color:#f2b84b;margin-bottom:4px}
-    video{width:100%;border-radius:8px;background:#000;margin:8px 0 16px}
-  </style>
+<title>Hulkrunners</title>
+<meta name="description" content="A co-op space looter-shooter for one to six pilots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--navy:#13233F;--teal:#2FB7A0;--gold:#F2C14E;--snow:#F4F1EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--snow);font:16px/1.6 Inter,system-ui,sans-serif;position:relative;overflow-x:hidden}
+body::before{content:"";position:absolute;left:-160px;top:-100px;width:640px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,183,160,.35),rgba(47,183,160,0));pointer-events:none}
+main{position:relative;max-width:640px;margin:0 auto;padding:36px 24px 64px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;font:500 14px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.brand img{width:32px;height:32px}
+h1{margin:0;font:700 clamp(44px,12vw,64px)/1 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.tag{margin:12px 0 0;font-size:19px;line-height:1.4;color:var(--gold)}
+video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;border:1px solid rgba(47,183,160,.5)}
+.card{background:rgba(244,241,234,.06);border:1px solid rgba(244,241,234,.14);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font:500 13px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 22px;display:flex;align-items:center;border-radius:10px;font-weight:600;text-decoration:none;color:var(--snow);border:2px solid var(--teal)}
+.btn.main{background:var(--teal);color:var(--navy)}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.small{font-size:14px;color:#c9d2de;margin:0}
+h2{margin:0 0 10px;font:700 22px 'Space Grotesk',sans-serif}
+h3{margin:0 0 6px;font:700 18px 'Space Grotesk',sans-serif;color:var(--gold)}
+p{margin:0;color:#dfe5ee}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#dfe5ee;font-size:15px;line-height:1.5}
+</style>
 </head>
 <body>
-  <h1>Hulkrunners</h1>
-  <p>A co-op space looter-shooter for one to six pilots.</p>
+<main>
+  <div class="brand"><img src="/icon-192.png" alt="">Sixty Three North Studios</div>
+  <div>
+    <h1>Hulkrunners</h1>
+    <p class="tag">A co-op space looter-shooter for one to six pilots.</p>
+  </div>
   <video id="showcase" controls preload="metadata" playsinline>
     <source src="hulkrunners-trailer.mp4" type="video/mp4">
     <source src="hulkrunners-trailer.webm" type="video/webm">
     <a href="hulkrunners-trailer.mp4">Download the trailer</a>
   </video>
   <script>document.getElementById("showcase").volume = 0.5;</script>
-  <h2>Latest release: Alpha playtest 0.3.0 (e17362d)</h2>
-  <ul>
-    <li><a href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-macOS.zip">Download for macOS</a> (887 MB)</li>
-    <li><a href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-Windows.zip">Download for Windows</a> (821 MB)</li>
-  </ul>
-  <p>Steam must be running and signed in. See the included HOW TO RUN notes.</p>
-  <h2>Hulkrunners Alpha</h2>
+  <section class="card">
+    <div class="eyebrow">Alpha playtest 0.3.0 (e17362d)</div>
+    <div class="btns">
+      <a class="btn main" href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-Windows.zip">Download for Windows · 821 MB</a>
+      <a class="btn" href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-macOS.zip">macOS · 887 MB</a>
+    </div>
+    <p class="small">See the included HOW TO RUN notes.</p>
+  </section>
   <p>Breaker's Reach is a graveyard of ships too big to die quietly. Derelict hulks drift around a dying sun, scavengers pick at their bones, and the Meridian Claims Authority still guards what it says it owns. Not everything out there is as dead as it looks.</p>
   <p>You fly out from your mothership, crack the hulks open, take what you can carry, and fight your way home. What you bring back makes your crew stronger. What you lose stays out there.</p>
-  <h3>What waits for you</h3>
-  <ul class="log">
-    <li>Unlock new ships as you grow, from your starting Skiff to hulking Dreadnoughts.</li>
-    <li>A web of stars to chart your path, and choices that shape your pilot.</li>
-    <li>Five Threat Levels, each deeper and stranger than the last.</li>
-    <li>Notorious names hiding among the wrecks, waiting for the wrong crew to come looking.</li>
-    <li>A crew that matters: fly together, fight together, and bring each other home.</li>
-  </ul>
-  <h3>This build</h3>
-  <p>The first Alpha. The Reach runs deeper, the ships fly further, and whatever's out there has noticed you.</p>
-  <p>Numbers are a first pass, so tell us what feels off. Your old save resets with this build. Everyone in a crew needs the same build, and Steam must be running.</p>
+  <section>
+    <h2>What waits for you</h2>
+    <ul>
+      <li>Unlock new ships as you grow, from your starting Skiff to hulking Dreadnoughts.</li>
+      <li>A web of stars to chart your path, and choices that shape your pilot.</li>
+      <li>Five Threat Levels, each deeper and stranger than the last.</li>
+      <li>Notorious names hiding among the wrecks, waiting for the wrong crew to come looking.</li>
+      <li>A crew that matters: fly together, fight together, and bring each other home.</li>
+    </ul>
+  </section>
+  <section>
+    <h3>This build</h3>
+    <p>The first Alpha. The Reach runs deeper, the ships fly further, and whatever's out there has noticed you.</p>
+    <p style="margin-top:10px">Numbers are a first pass, so tell us what feels off. Your old save resets with this build. Everyone in a crew needs the same build, and Steam must be running.</p>
+  </section>
+</main>
 </body>
 </html>
