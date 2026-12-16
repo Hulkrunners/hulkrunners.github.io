@@ -14,9 +14,10 @@
 <style>
 :root{--navy:#13233F;--teal:#2FB7A0;--gold:#F2C14E;--snow:#F4F1EA}
 *{box-sizing:border-box}
-body{margin:0;background:var(--navy);color:var(--snow);font:16px/1.6 Inter,system-ui,sans-serif;position:relative;overflow-x:hidden}
-body::before{content:"";position:absolute;left:-160px;top:-100px;width:640px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,183,160,.35),rgba(47,183,160,0));pointer-events:none}
-main{position:relative;max-width:640px;margin:0 auto;padding:36px 24px 64px;display:flex;flex-direction:column;gap:28px}
+html{background:var(--navy)}
+body{margin:0;background:var(--navy);color:var(--snow);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;z-index:0;left:-160px;top:-100px;width:640px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,183,160,.35),rgba(47,183,160,0));pointer-events:none}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:36px 24px 64px;display:flex;flex-direction:column;gap:28px}
 .brand{display:flex;align-items:center;gap:12px;font:500 14px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .brand img{width:32px;height:32px}
 h1{margin:0;font:700 clamp(44px,12vw,64px)/1 'Space Grotesk',sans-serif;letter-spacing:-.02em}
