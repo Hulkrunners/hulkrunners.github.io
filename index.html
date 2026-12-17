@@ -147,8 +147,7 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 
 @media (max-width: 860px) {
   .ledge { grid-template-columns: minmax(0, 1fr); }
-  .watch { position: static; margin-top: 4px; flex-direction: column; align-items: flex-start; padding: 8px 16px 10px 8px; }
-  .watch span { margin-left: 58px; }
+  .watch { position: static; margin-top: 4px; width: fit-content; max-width: 100%; }
   .download { padding-top: 8px; }
   .brief { grid-template-columns: minmax(0, 1fr); }
   .out { border-left: 0; padding-left: 0; border-top: 1px solid var(--plate); padding-top: 28px; }
@@ -181,7 +180,6 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
     </div>
     <p class="watch">
       <a class="play" href="hulkrunners-demo.mp4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 2v16l13.5-8z"/></svg>One minute of alpha gameplay, with sound.</a>
-      <span>Or <a href="hulkrunners-trailer.mp4">watch the trailer</a>.</span>
     </p>
     <section class="download" id="download" aria-label="Download the alpha">
       <h2>Latest release: Alpha 0.3.0 (build e17362d)</h2>
