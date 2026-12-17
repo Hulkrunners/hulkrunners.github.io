@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="64" height="64">
-  <title>Sixty Three North Studios</title>
-  <g transform="translate(100,100)">
-    <rect x="-100" y="-100" width="200" height="200" rx="36" fill="#13233F"/>
-    <circle r="62" fill="none" stroke="#2FB7A0" stroke-width="16"/>
-    <path d="M0 -100 L12 -74 L38 -62 L12 -50 L0 -24 L-12 -50 L-38 -62 L-12 -74 Z" fill="#F2C14E" stroke="#13233F" stroke-width="10" paint-order="stroke" stroke-linejoin="round"/>
-  </g>
-</svg>
