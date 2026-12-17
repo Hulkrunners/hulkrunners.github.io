@@ -78,16 +78,21 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 .download { padding-top: clamp(24px, 3vw, 36px); }
 .download h2 { font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--soft); }
 .dl { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 20px; }
-.dl li { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--soft); }
-.dl a {
+/* Each download is one button with its size on it. The release tool keeps the size outside the link,
+   so the list item is the plate and the link's own box stretches over all of it. */
+.dl li {
   --cut: 10px;
-  display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 18px;
-  background: var(--cyan); color: #04161D; font-size: 17px; font-weight: 700; text-decoration: none;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  width: 246px; max-width: 100%; min-height: 66px; padding: 9px 8px;
+  background: var(--cyan); color: #04161D; font-size: 14px; line-height: 1.2; font-weight: 500; text-align: center;
   clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
 }
-.dl a { width: 14.5em; max-width: 100%; }
-.dl a:hover { background: var(--cyan-lit); color: #04161D; }
-.dl a:focus-visible { outline: none; box-shadow: inset 0 0 0 3px #fff; }
+.dl a { color: inherit; font-size: 17px; font-weight: 700; text-decoration: none; }
+.dl a::after { content: ""; position: absolute; inset: 0; }
+.dl li:hover { background: var(--cyan-lit); }
+.dl a:hover { color: inherit; }
+.dl a:focus-visible { outline: none; }
+.dl a:focus-visible::after { box-shadow: inset 0 0 0 3px #fff; }
 .notes { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--soft); max-width: 40em; text-wrap: pretty; }
 .notes + .notes { margin-top: 8px; }
 
@@ -167,7 +172,8 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 }
 @media (min-width: 861px) {
   .dl { display: grid; grid-template-columns: repeat(2, minmax(0, 246px)); gap: 12px clamp(12px, 1.6vw, 20px); }
-  .dl a { width: auto; padding: 0 8px; font-size: clamp(15px, 1.42vw, 17px); white-space: nowrap; }
+  .dl li { width: auto; }
+  .dl a { font-size: clamp(15px, 1.42vw, 17px); white-space: nowrap; }
 }
 @media (min-width: 861px) and (max-width: 1100px) {
   .ledge { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); }
@@ -192,8 +198,8 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 }
 @media (max-width: 520px) {
   body { font-size: 17px; }
-  .dl a { width: min(17em, 100%); }
-  .dl, .dl li { width: 100%; }
+  .dl { width: 100%; }
+  .dl li { width: min(289px, 100%); }
 }
 </style>
 </head>
