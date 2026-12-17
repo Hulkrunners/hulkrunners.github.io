@@ -66,15 +66,15 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 .download h2 { font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--soft); }
 .dl { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .dl li { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--soft); }
-.dl a, .go a {
+.dl a {
   --cut: 10px;
   display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 18px;
   background: var(--cyan); color: #04161D; font-size: 17px; font-weight: 700; text-decoration: none;
   clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
 }
 .dl a { width: 14.5em; max-width: 100%; }
-.dl a:hover, .go a:hover { background: var(--cyan-lit); color: #04161D; }
-.dl a:focus-visible, .go a:focus-visible { outline: none; box-shadow: inset 0 0 0 3px #fff; }
+.dl a:hover { background: var(--cyan-lit); color: #04161D; }
+.dl a:focus-visible { outline: none; box-shadow: inset 0 0 0 3px #fff; }
 .notes { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--soft); max-width: 34em; }
 .notes + .notes { margin-top: 10px; }
 
@@ -136,8 +136,6 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 .close { padding: var(--step) var(--pad) clamp(48px, 6vw, 72px); text-align: center; }
 .close .aside { max-width: 30em; margin: 0 auto; color: var(--soft); }
 .close .big { max-width: 14em; margin: 16px auto 0; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-.go { display: flex; flex-wrap: wrap; justify-content: center; margin: 28px 0 24px; }
-.go a { padding: 0 26px; }
 
 .studio {
   display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px 22px;
@@ -264,10 +262,8 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
   </div>
 
   <section class="close" aria-label="Play together">
-    <p class="aside">Plans rarely survive the first airlock, and that’s half the fun.</p>
+    <p class="aside">Plans rarely survive the first launch, and that’s half the fun.</p>
     <p class="big">Fly together. Fight together. Bring each other home.</p>
-    <div class="go"><a href="#download">Download the alpha</a></div>
-    <p class="aside">Our playtest is heading to Steam. Until then, the alpha is yours to break.</p>
   </section>
 </main>
 
