@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hulkrunners</title>
-<meta name="description" content="A co-op space looter-shooter for one to six pilots. Download the alpha for Windows and macOS.">
+<meta name="description" content="A co-op space looter-shooter for one to six pilots. Download the alpha for Windows and macOS. Coming to Steam soon.">
 <meta property="og:title" content="Hulkrunners">
-<meta property="og:description" content="A co-op space looter-shooter for one to six pilots.">
+<meta property="og:description" content="A co-op space looter-shooter for one to six pilots. Coming to Steam soon.">
 <meta property="og:image" content="https://hulkrunners.sixtythreenorth.com/assets/demo-poster.jpg">
 <meta name="theme-color" content="#0C1214">
 <link rel="icon" href="assets/hulkrunners-icon-32.png" sizes="32x32" type="image/png">
@@ -21,12 +21,14 @@
 }
 :root {
   --space: #0C1214;
+  --well: #121B22;
   --plate: #253543;
+  --steel: #5F7F9C;
   --text: #E3EAF0;
   --soft: #AEBBC7;
   --cyan: #02BCE8;
   --cyan-lit: #5DD5F4;
-  --pad: clamp(20px, 5vw, 48px);
+  --pad: clamp(20px, 5vw, 56px);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -39,233 +41,197 @@ body {
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
-img, video { display: block; max-width: 100%; }
+img, video { display: block; max-width: 100%; height: auto; }
 a { color: var(--cyan); text-underline-offset: 0.18em; }
 a:hover { color: var(--cyan-lit); }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-p, h1, h2, h3, dl, dd { margin: 0; }
-
-/* The poster: the wordmark over the mothership and its six berths. */
-.poster {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: min(100svh, 1000px);
-  padding: clamp(56px, 8vw, 96px) var(--pad);
-  text-align: center;
-  overflow: hidden;
-}
-.poster .bg {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-.poster::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgb(12 18 20 / 0.7);
-}
-.poster h1 img {
-  width: min(100%, 820px);
-  height: auto;
-  margin: 0 auto;
-}
-.tag {
-  margin-top: clamp(18px, 2.4vw, 28px);
-  font-size: clamp(20px, 2.3vw, 27px);
-  line-height: 1.35;
-  font-weight: 500;
-  color: #fff;
-}
-.download { margin-top: clamp(32px, 4.5vw, 52px); }
-.download h2 {
-  font-size: 15px;
-  line-height: 1.4;
-  font-weight: 600;
-  color: var(--soft);
-}
-.dl {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px 28px;
-}
-.dl li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  color: var(--soft);
-}
+p, h1, h2, h3, dl, dd, figure { margin: 0; }
+.tag { font-weight: 500; color: #fff; line-height: 1.3; }
+.download h2 { font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--soft); }
+.dl { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.dl li { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--soft); }
 .dl a {
   --cut: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 15em;
-  min-height: 56px;
-  padding: 0 20px;
-  background: var(--cyan);
-  color: #04161D;
-  font-size: 17px;
-  font-weight: 700;
-  text-decoration: none;
+  display: flex; align-items: center; justify-content: center;
+  width: 14.5em; max-width: 100%; min-height: 56px; padding: 0 18px;
+  background: var(--cyan); color: #04161D;
+  font-size: 17px; font-weight: 700; text-decoration: none;
   clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
 }
 .dl a:hover { background: var(--cyan-lit); color: #04161D; }
 .dl a:focus-visible { outline: none; }
 .dl li:focus-within a { box-shadow: inset 0 0 0 3px #fff; }
-.notes {
-  max-width: 30em;
-  margin: 20px auto 0;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--soft);
-}
-
-/* After the poster: one film, the briefing, four lines, the close. */
-.film {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: clamp(48px, 7vw, 88px) var(--pad) 0;
-}
-.film video {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: #000;
-}
-.film figcaption {
-  margin-top: 12px;
-  font-size: 15px;
-  color: var(--soft);
-}
-.lore, .out {
-  max-width: calc(38em + 2 * var(--pad));
-  margin: 0 auto;
-  padding: clamp(56px, 8vw, 104px) var(--pad) 0;
-}
-.lore .lead {
-  font-size: clamp(28px, 3.4vw, 40px);
-  line-height: 1.18;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-.lore p + p { margin-top: 18px; }
-.lore .lead + p { margin-top: 26px; }
-.out h2 {
-  font-size: 22px;
-  line-height: 1.3;
-  font-weight: 700;
-}
-.out dl {
-  margin-top: 22px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 40px;
-}
+.notes { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--soft); max-width: 34em; }
+.film video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.film figcaption { margin-top: 12px; font-size: 15px; color: var(--soft); }
+.lead { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
 .out dt { font-weight: 700; color: #fff; }
 .out dd { margin-top: 4px; color: var(--soft); }
-.close {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: clamp(72px, 10vw, 128px) var(--pad) clamp(48px, 6vw, 72px);
-  text-align: center;
-}
-.close p {
-  max-width: 14em;
-  margin: 0 auto;
-  font-size: clamp(30px, 4.4vw, 56px);
-  line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.close a { display: inline-block; margin-top: 24px; font-weight: 600; }
 .studio {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px 20px;
-  padding: 36px var(--pad) 56px;
-  border-top: 1px solid var(--plate);
-  font-size: 15px;
-  color: var(--soft);
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px 22px;
+  padding: 40px var(--pad) 56px; border-top: 1px solid var(--plate);
+  font-size: 15px; color: var(--soft);
 }
-.studio img { width: 200px; height: auto; }
-
-@media (max-width: 640px) {
+.studio img { width: 220px; }
+/* The first screen is the game running: a silent ten-second loop, with the name and the downloads on a ledge under it. */
+.live { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: min(100svh, 1100px); }
+.live .reel { position: relative; min-height: 46svh; overflow: hidden; background: #000; }
+.live .reel video, .live .reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; }
+.ledge {
+  position: relative; background: var(--well); border-top: 3px solid var(--steel);
+  padding: 0 var(--pad) clamp(28px, 4vw, 44px);
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px clamp(28px, 5vw, 72px); align-items: end;
+}
+.ledge h1 { margin: clamp(-120px, -9vw, -56px) 0 0; }
+.ledge h1 img { width: min(100%, 640px); }
+.ledge .tag { margin-top: 14px; font-size: clamp(19px, 1.9vw, 24px); }
+.ledge .download { padding-top: clamp(24px, 3vw, 36px); }
+.beat { position: relative; margin-top: clamp(56px, 8vw, 112px); }
+.beat img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.beat .say {
+  position: relative; width: min(30em, calc(100% - 2 * var(--pad)));
+  margin: clamp(-72px, -6vw, -28px) var(--pad) 0 auto;
+  background: var(--well); border-left: 3px solid var(--cyan); padding: 22px 26px 24px;
+}
+.beat:nth-of-type(even) .say { margin-left: var(--pad); margin-right: auto; }
+.beat h2 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.beat p { margin-top: 8px; color: var(--soft); }
+.film, .lore { max-width: 1100px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) var(--pad) 0; }
+.lore { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(32px, 6vw, 80px); }
+.lore p + p { margin-top: 16px; }
+.out { max-width: 1100px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) var(--pad) 0; }
+.out dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(32px, 6vw, 80px); border-top: 1px solid var(--plate); padding-top: 28px; }
+.close { padding: clamp(72px, 10vw, 128px) var(--pad) clamp(56px, 7vw, 88px); text-align: center; }
+.close .big { max-width: 14em; margin: 0 auto; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.close .aside { max-width: 30em; margin: 0 auto; color: var(--soft); }
+.close .big { margin-top: 20px; }
+.close .go { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 20px; margin: 32px 0 28px; }
+.close .go a {
+  --cut: 10px;
+  display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 26px;
+  background: var(--cyan); color: #04161D; font-size: 17px; font-weight: 700; text-decoration: none;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.close .go a.second { background: var(--plate); color: #fff; }
+.close .go a:hover { background: var(--cyan-lit); color: #04161D; }
+.close .go a:focus-visible { outline: none; box-shadow: inset 0 0 0 3px #fff; }
+.ledge .soon { margin-top: 12px; display: inline-block; background: var(--plate); color: #fff; font-weight: 600; font-size: 16px; padding: 6px 14px; }
+.ledge .notes + .notes { margin-top: 10px; }
+.studio p { flex-basis: 100%; text-align: center; margin-top: 6px; }
+@media (max-width: 860px) {
+  .ledge { grid-template-columns: minmax(0, 1fr); }
+  .ledge .download { padding-top: 4px; }
+  .lore { grid-template-columns: minmax(0, 1fr); }
+  .beat .say, .beat:nth-of-type(even) .say { margin-left: var(--pad); margin-right: var(--pad); width: auto; }
+}
+@media (max-width: 520px) {
   body { font-size: 17px; }
-  .dl a { width: min(17em, 82vw); }
-  .out dl { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .out dl { grid-template-columns: minmax(0, 1fr); }
+  .dl a { width: min(17em, 100%); }
+  .dl, .dl li { width: 100%; }
 }
 </style>
 </head>
 <body>
 
-<header class="poster">
-  <img class="bg" src="assets/mothership-1920.webp" srcset="assets/mothership-960.webp 960w, assets/mothership-1920.webp 1920w" sizes="100vw" width="1920" height="900" alt="">
-  <div>
-    <h1><img src="assets/hulkrunners-logo-1262.webp" srcset="assets/hulkrunners-logo-631.webp 631w, assets/hulkrunners-logo-1262.webp 1262w" sizes="(max-width: 900px) 90vw, 820px" width="1262" height="304" alt="Hulkrunners"></h1>
-    <p class="tag">A co-op space looter-shooter for one to six pilots.</p>
+<header class="live">
+  <div class="reel">
+    <video id="reel" muted loop playsinline preload="metadata" poster="assets/hero-loop-poster.webp" width="1600" height="750" aria-label="Alpha gameplay: a crew of ships fighting among wrecks">
+      <source src="assets/hero-loop.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="ledge">
+    <div>
+      <h1><img src="assets/hulkrunners-logo-1262.webp" srcset="assets/hulkrunners-logo-631.webp 631w, assets/hulkrunners-logo-1262.webp 1262w" sizes="(max-width: 860px) 90vw, 640px" width="1262" height="304" alt="Hulkrunners"></h1>
+      <p class="tag">A co-op space looter-shooter for one to six pilots.</p>
+      <p class="soon">Coming to Steam soon</p>
+    </div>
     <section class="download" id="download" aria-label="Download the alpha">
-      <h2>Latest release: Alpha 0.3.0 (e17362d)</h2>
+      <h2>Latest release: Alpha 0.3.0 (build e17362d)</h2>
       <ul class="dl">
         <li><a href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-Windows.zip">Download for Windows</a> (821 MB)</li>
         <li><a href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.0/Hulkrunners-0.3.0-macOS.zip">Download for macOS</a> (887 MB)</li>
       </ul>
-      <p class="notes">Steam must be running and signed in, and everyone in a crew needs the same build. Windows, 64-bit. macOS on Apple silicon (M1 and later).</p>
+      <p class="notes">Everyone in a crew needs the same build. Windows 64-bit. macOS on Apple silicon (M1 and later); Intel Macs aren’t supported.</p>
+      <p class="notes">This is an alpha, so expect bugs. Break things, then tell us about it on Discord.</p>
     </section>
   </div>
 </header>
+<script>
+/* The loop plays by itself only for people who haven't asked for less motion. */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  var reel = document.getElementById("reel");
+  reel.play().catch(function () {});
+}
+</script>
 
 <main>
+  <section class="beat">
+    <img src="assets/hulk-1920.webp" srcset="assets/hulk-960.webp 960w, assets/hulk-1920.webp 1920w" sizes="100vw" width="1920" height="660" alt="A burning derelict many times the size of the ships beside it" loading="lazy">
+    <div class="say"><h2>Raid colossal derelicts</h2><p>Crack open the hulks and grab what you can carry.</p></div>
+  </section>
+  <section class="beat">
+    <img src="assets/hangar-1920.webp" srcset="assets/hangar-960.webp 960w, assets/hangar-1920.webp 1920w" sizes="100vw" width="1920" height="960" alt="Ships parked in the bays of the mothership’s hangar" loading="lazy">
+    <div class="say"><h2>Build ships from the wreckage</h2><p>Start in a battered Skiff, bolt on salvaged guns and armor, and work your way up to Dreadnoughts.</p></div>
+  </section>
+  <section class="beat">
+    <img src="assets/lavaworld-1920.webp" srcset="assets/lavaworld-960.webp 960w, assets/lavaworld-1920.webp 1920w" sizes="100vw" width="1920" height="790" alt="A crew fighting over a planet veined with lava" loading="lazy">
+    <div class="say"><h2>Bring a crew of six</h2><p>Play solo or with up to five crewmates.</p></div>
+  </section>
+
   <figure class="film">
     <video id="showcase" controls preload="none" playsinline width="1920" height="1080" poster="assets/demo-poster.webp">
       <source src="hulkrunners-demo.mp4" type="video/mp4">
       <a href="hulkrunners-demo.mp4">Download the gameplay video</a>
     </video>
-    <figcaption>One minute of alpha gameplay. Or <a href="hulkrunners-trailer.mp4">watch the trailer</a>.</figcaption>
+    <figcaption>One minute of alpha gameplay, with sound. Or <a href="hulkrunners-trailer.mp4">watch the trailer</a>.</figcaption>
   </figure>
-  <script>document.getElementById("showcase").volume = 0.5;</script>
+  <script>
+/* Every video opens at half volume. A link to a video plays it here, in the player, not in the browser's own viewer at full volume. */
+(function () {
+  var player = document.getElementById("showcase");
+  player.volume = 0.5;
+  document.querySelectorAll('a[href$=".mp4"]').forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      player.src = link.href;
+      player.volume = 0.5;
+      player.play();
+      player.scrollIntoView({ block: "center" });
+    });
+  });
+})();
+</script>
 
   <section class="lore" aria-label="The game">
     <p class="lead">Breaker’s Reach doesn’t give anything up for free.</p>
-    <p>Out here, the dead don’t stay buried. Ships too vast for a quiet end drift through the dark, and scavengers strip them to the bones. The Meridian Corporation claims every wreck and guards every bolt. But some of those ships aren’t as dead as they look.</p>
-    <p>This is a top-down pixel-art space looter-shooter. Play solo or bring up to five crewmates. Launch from your mothership, crack open the hulks, grab what you can carry, and fight your way home. Whatever you bring back makes the crew stronger. Whatever you lose stays out there.</p>
+    <div>
+      <p>Out here, the dead don’t stay buried. Ships too vast for a quiet end drift through the dark, and scavengers strip them to the bones. The Meridian Corporation claims every wreck and guards every bolt. But some of those ships aren’t as dead as they look.</p>
+      <p>Hulkrunners is a top-down pixel-art space looter-shooter. Launch from your mothership, breach the hulks, and fight your way home with whatever you can carry. Make it back, and the loot makes your crew stronger. Die out there, and it’s gone for good. Loot isn’t yours until you’re home.</p>
+    </div>
   </section>
 
-  <section class="out" aria-labelledby="out-title">
-    <h2 id="out-title">What’s out there</h2>
+  <section class="out" aria-label="What’s out there">
     <dl>
-      <div><dt>Ships worth fighting for</dt><dd>Start in a battered Skiff and work your way up to Dreadnoughts.</dd></div>
+      <div><dt>Ships worth fighting for</dt><dd>Every hull has its own health, speed, armor and reactor, plus its own mounting points. Some carry three guns, some three defensives, and others a mix. Bolt on what you like and build a ship nobody else has.</dd></div>
       <div><dt>A path that’s yours</dt><dd>Chart a course through a web of stars, and let your choices shape your pilot.</dd></div>
-      <div><dt>Five sectors</dt><dd>Push through each one, deeper and stranger than the last.</dd></div>
-      <div><dt>Notorious names</dt><dd>Some wrecks hide something with a reputation, and it’s waiting for the wrong crew to come looking.</dd></div>
+      <div><dt>Five sectors</dt><dd>Each one has its own look, loot, enemies and factions. Push deeper, and nothing out there will feel familiar.</dd></div>
+      <div><dt>Notorious names</dt><dd>Sector bosses, mini bosses and named elites, all with a price on their heads. Take bounty missions to hunt them down, and be ready when one, like the Long Haul, refuses to stay put.</dd></div>
     </dl>
   </section>
 
   <section class="close" aria-label="Play together">
-    <p>Fly together. Fight together. Bring each other home.</p>
-    <a href="#download">Download the alpha</a>
+    <p class="aside">Plans rarely survive the first airlock, and that’s half the fun.</p>
+    <p class="big">Fly together. Fight together. Bring each other home.</p>
+    <div class="go"><a href="#download">Download the alpha</a></div>
+    <p class="aside">Our playtest is heading to Steam. Until then, the alpha is yours to break.</p>
   </section>
 </main>
 
 <footer class="studio">
   <span>A game by</span>
-  <a href="https://sixtythreenorth.github.io/"><img src="assets/63n-title-snow.svg" width="200" height="79" alt="Sixty Three North Studios"></a>
+  <a href="https://sixtythreenorth.com/"><img src="assets/63n-title-on-dark.svg" width="220" height="87" alt="Sixty Three North Studios"></a>
+  <p>Thanks to our friends and early testers for helping set the mood.</p>
 </footer>
 
 </body>
