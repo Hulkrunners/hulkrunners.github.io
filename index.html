@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hulkrunners</title>
+<title>Hulkrunners, a co-op space looter-shooter</title>
 <meta name="description" content="A co-op space looter-shooter for one to six pilots. Download the alpha for Windows and macOS. Coming to Steam soon.">
 <meta property="og:title" content="Hulkrunners">
 <meta property="og:description" content="A co-op space looter-shooter for one to six pilots. Coming to Steam soon.">
 <meta property="og:image" content="https://hulkrunners.sixtythreenorth.com/assets/demo-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0C1214">
 <link rel="icon" href="assets/hulkrunners-icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/hulkrunners-icon-256.png" sizes="256x256" type="image/png">
@@ -53,6 +54,18 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 .live { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: min(100svh, 1100px); }
 .reel { position: relative; min-height: 46svh; overflow: hidden; background: #000; }
 .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; }
+.reel.opens { cursor: pointer; }
+.live:has(.reel.opens:hover) .play svg { background: var(--cyan-lit); }
+/* The loop can be stopped: a small plate in the corner, for anyone who wants the page still. */
+.still {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0; border: 0;
+  display: grid; place-items: center; background: rgba(18, 27, 34, 0.78); cursor: pointer;
+}
+.still svg { width: 16px; height: 16px; fill: #fff; }
+.still .go, .still[aria-pressed="true"] .halt { display: none; }
+.still[aria-pressed="true"] .go { display: block; }
+.still:hover { background: var(--plate); }
+.still:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .ledge {
   position: relative; background: var(--well); border-top: 3px solid var(--steel);
   padding: 0 var(--pad) clamp(28px, 4vw, 44px);
@@ -75,8 +88,8 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 .dl a { width: 14.5em; max-width: 100%; }
 .dl a:hover { background: var(--cyan-lit); color: #04161D; }
 .dl a:focus-visible { outline: none; box-shadow: inset 0 0 0 3px #fff; }
-.notes { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--soft); max-width: 34em; }
-.notes + .notes { margin-top: 10px; }
+.notes { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--soft); max-width: 40em; text-wrap: pretty; }
+.notes + .notes { margin-top: 8px; }
 
 /* One reel: the video with sound starts from the first screen. Its line sits on the ledge's edge, and it plays
    in a player over the page at half volume, so the page needs no second video further down. */
@@ -112,7 +125,7 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 
 /* The three shots are one strip of frames under the ledge, each with its line under it. */
 .strip {
-  display: grid; grid-template-columns: 2.1fr 1.65fr 1.7fr; gap: 0 var(--seam);
+  display: grid; grid-template-columns: 2fr 1.85fr 1.6fr; gap: 0 var(--seam);
   max-width: 1440px; margin: 0 auto; padding: clamp(28px, 3.4vw, 48px) var(--pad) 0;
 }
 .frame img { width: 100%; height: clamp(180px, 18vw, 264px); object-fit: cover; }
@@ -135,7 +148,7 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 
 .close { padding: var(--step) var(--pad) clamp(48px, 6vw, 72px); text-align: center; }
 .close .aside { max-width: 30em; margin: 0 auto; color: var(--soft); }
-.close .big { max-width: 14em; margin: 16px auto 0; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.close .big { max-width: 14em; margin: 16px auto 0; text-wrap: balance; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
 
 .studio {
   display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px 22px;
@@ -145,12 +158,26 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 .studio img { width: 220px; }
 .studio p { flex-basis: 100%; text-align: center; margin-top: 6px; }
 
+@media (min-width: 861px) {
+  .dl { display: grid; grid-template-columns: repeat(2, minmax(0, 246px)); gap: 12px clamp(12px, 1.6vw, 20px); }
+  .dl a { width: auto; padding: 0 8px; font-size: clamp(15px, 1.42vw, 17px); white-space: nowrap; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .ledge { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); }
+}
 @media (max-width: 860px) {
   .ledge { grid-template-columns: minmax(0, 1fr); }
   .watch { position: static; margin-top: 4px; width: fit-content; max-width: 100%; }
   .download { padding-top: 8px; }
   .brief { grid-template-columns: minmax(0, 1fr); }
   .out { border-left: 0; padding-left: 0; border-top: 1px solid var(--plate); padding-top: 28px; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .strip { grid-template-columns: minmax(0, 1fr); gap: var(--seam); }
+  .frame { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(20px, 3.4vw, 32px); align-items: center; }
+  .frame img { grid-row: 1 / span 2; height: clamp(150px, 21vw, 190px); }
+  .frame h2 { align-self: end; margin-top: 0; }
+  .frame p { align-self: start; padding-right: 0; }
 }
 @media (max-width: 700px) {
   .strip { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-left: 0; padding-right: 0; }
@@ -159,6 +186,7 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 }
 @media (max-width: 520px) {
   body { font-size: 17px; }
+  .close .big span { display: block; }
   .dl a { width: min(17em, 100%); }
   .dl, .dl li { width: 100%; }
 }
@@ -171,6 +199,7 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
     <video id="reel" muted loop playsinline preload="metadata" poster="assets/hero-loop-poster.webp" width="1600" height="750" aria-label="Alpha gameplay: a crew of ships fighting among wrecks">
       <source src="assets/hero-loop.mp4" type="video/mp4">
     </video>
+    <button class="still" type="button" aria-pressed="false" aria-label="Pause the background video" hidden><svg class="halt" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg></button>
   </div>
   <div class="ledge">
     <div>
@@ -182,12 +211,12 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
       <a class="play" href="hulkrunners-demo.mp4"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 2v16l13.5-8z"/></svg>One minute of alpha gameplay, with sound.</a>
     </p>
     <section class="download" id="download" aria-label="Download the alpha">
-      <h2>Latest release: Alpha 0.3.0 (build e17362d)</h2>
+      <h2>Download the free alpha</h2>
       <ul class="dl">
         <li><a href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.1/Hulkrunners-0.3.1-Windows.zip">Download for Windows</a> (824 MB)</li>
         <li><a href="https://github.com/sixtythreenorth/hulkrunners.sixtythreenorth.com/releases/download/v0.3.1/Hulkrunners-0.3.1-macOS.zip">Download for macOS</a> (890 MB)</li>
       </ul>
-      <p class="notes">Everyone in a crew needs the same build. Windows 64-bit. macOS on Apple silicon (M1 and later); Intel Macs aren’t supported.</p>
+      <p class="notes">Windows 64-bit, or a Mac with Apple silicon (M1 or later); Intel Macs aren’t supported. If Windows says it protected your PC, choose More info, then Run anyway.</p>
       <p class="notes">This is an alpha, so expect bugs. Break things, then tell us about it on Discord.</p>
     </section>
   </div>
@@ -197,16 +226,33 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
   <video id="showcase" controls playsinline preload="none" width="1920" height="1080"></video>
 </dialog>
 <script>
-/* The loop plays by itself only for people who haven't asked for less motion.
-   Every video opens at half volume: a link to a video plays it in the player over the page, not in the browser's own viewer at full volume. */
+/* The loop plays by itself only for people who haven't asked for less motion, and its corner plate stops or starts it.
+   Every video opens at half volume: a link to a video plays it in the player over the page, not in the browser's own viewer at full volume.
+   A press anywhere on the loop opens the same player as the play button. */
 (function () {
   var reel = document.getElementById("reel");
   var theater = document.getElementById("theater");
   var player = document.getElementById("showcase");
-  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!calm) reel.play().catch(function () {});
+  var still = document.querySelector(".still");
+  var stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function run() { if (!stopped) reel.play().catch(function () {}); }
+  function mark() {
+    still.setAttribute("aria-pressed", stopped ? "true" : "false");
+    still.setAttribute("aria-label", stopped ? "Play the background video" : "Pause the background video");
+  }
+  still.hidden = false;
+  mark();
+  still.addEventListener("click", function (event) {
+    event.stopPropagation();
+    stopped = !stopped;
+    if (stopped) reel.pause(); else run();
+    mark();
+  });
+  run();
   if (!theater.showModal) return;
+  var first = null;
   document.querySelectorAll('a[href$=".mp4"]').forEach(function (link) {
+    first = first || link;
     link.addEventListener("click", function (event) {
       event.preventDefault();
       player.src = link.href;
@@ -216,10 +262,14 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
       player.play().catch(function () {});
     });
   });
+  if (first) {
+    reel.parentNode.classList.add("opens");
+    reel.parentNode.addEventListener("click", function () { first.click(); });
+  }
   theater.addEventListener("click", function (event) { if (event.target === theater) theater.close(); });
   theater.addEventListener("close", function () {
     player.pause();
-    if (!calm) reel.play().catch(function () {});
+    run();
   });
 })();
 </script>
@@ -227,17 +277,17 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 <main>
   <div class="strip">
     <section class="frame">
-      <img src="assets/hulk-1920.webp" srcset="assets/hulk-960.webp 960w, assets/hulk-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 60vw" width="1920" height="660" alt="A burning derelict many times the size of the ships beside it" loading="lazy">
+      <img src="assets/hulk-1920.webp" srcset="assets/hulk-960.webp 960w, assets/hulk-1920.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 900px) 52vw, 34vw" width="1920" height="660" alt="A burning derelict many times the size of the ships beside it" loading="lazy">
       <h2>Raid colossal derelicts</h2>
       <p>Crack open the hulks and grab what you can carry.</p>
     </section>
     <section class="frame">
-      <img src="assets/hangar-1920.webp" srcset="assets/hangar-960.webp 960w, assets/hangar-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 36vw" width="1920" height="960" alt="Ships parked in the bays of the mothership’s hangar" loading="lazy">
+      <img src="assets/hangar-1920.webp" srcset="assets/hangar-960.webp 960w, assets/hangar-1920.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 900px) 52vw, 32vw" width="1920" height="960" alt="Ships parked in the bays of the mothership’s hangar" loading="lazy">
       <h2>Build ships from the wreckage</h2>
       <p>Start in a battered Skiff, bolt on salvaged guns and armor, and work your way up to Dreadnoughts.</p>
     </section>
     <section class="frame">
-      <img src="assets/lavaworld-1920.webp" srcset="assets/lavaworld-960.webp 960w, assets/lavaworld-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 46vw" width="1920" height="790" alt="A crew fighting over a planet veined with lava" loading="lazy">
+      <img src="assets/lavaworld-1920.webp" srcset="assets/lavaworld-960.webp 960w, assets/lavaworld-1920.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 900px) 52vw, 28vw" width="1920" height="790" alt="A crew fighting over a planet veined with lava" loading="lazy">
       <h2>Bring a crew of six</h2>
       <p>Play solo or with up to five crewmates.</p>
     </section>
@@ -246,14 +296,14 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
   <div class="brief">
     <section class="lore" aria-label="The game">
       <p class="lead">Breaker’s Reach doesn’t give anything up for free.</p>
-      <p>Out here, the dead don’t stay buried. Ships too vast for a quiet end drift through the dark, and scavengers strip them to the bones. The Meridian Corporation claims every wreck and guards every bolt. But some of those ships aren’t as dead as they look.</p>
+      <p>Out here, the dead don’t stay buried. Ships too vast for a quiet end still drift through the dark, and scavengers strip them to the bones. The Meridian Corporation claims every wreck and guards every bolt. But some of those ships aren’t as dead as they look.</p>
       <p>Hulkrunners is a top-down pixel-art space looter-shooter. Launch from your mothership, breach the hulks, and fight your way home with whatever you can carry. Make it back, and the loot makes your crew stronger. Die out there, and it’s gone for good. Loot isn’t yours until you’re home.</p>
     </section>
     <section class="out" aria-label="What’s out there">
       <dl>
         <div><dt>Ships worth fighting for</dt><dd>Every hull has its own health, speed, armor and reactor, plus its own mounting points. Some carry three guns, some three defensives, and others a mix. Bolt on what you like and build a ship nobody else has.</dd></div>
-        <div><dt>A path that’s yours</dt><dd>Chart a course through a web of stars, and let your choices shape your pilot.</dd></div>
-        <div><dt>Five sectors</dt><dd>Each one has its own look, loot, enemies and factions. Push deeper, and nothing out there will feel familiar.</dd></div>
+        <div><dt>A path that’s yours</dt><dd>Chart a course through the Constellation Web, and let your choices unlock new hulls and shape your pilot.</dd></div>
+        <div><dt>Five sectors</dt><dd>Each one has its own look, loot, enemies and factions. Push deeper, and nothing out there will feel familiar. The alpha opens the first: Breaker’s Reach.</dd></div>
         <div><dt>Notorious names</dt><dd>Sector bosses, mini bosses and named elites, all with a price on their heads. Take bounty missions to hunt them down, and be ready when one, like the Long Haul, refuses to stay put.</dd></div>
       </dl>
     </section>
@@ -261,7 +311,7 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
 
   <section class="close" aria-label="Play together">
     <p class="aside">Plans rarely survive the first launch, and that’s half the fun.</p>
-    <p class="big">Fly together. Fight together. Bring each other home.</p>
+    <p class="big"><span>Fly together.</span> <span>Fight together.</span> <span>Bring each other home.</span></p>
   </section>
 </main>
 
